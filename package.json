@@ -1,0 +1,10 @@
+{
+  "name": "yanzike-natural-conditions-classroom-no3no5",
+  "version": "1.1.0",
+  "description": "初中地理课堂交互式作业：燕子窠自然条件对茶叶种植的影响（删除第3题和第5题版）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT"
+}

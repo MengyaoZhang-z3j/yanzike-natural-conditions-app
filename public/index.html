@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>燕子窠自然条件对茶叶种植的影响</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <section id="loginScreen" class="login-screen">
+      <div class="login-card">
+        <p class="login-kicker">初中地理 · 课堂交互式作业</p>
+        <h1>因地制宜发展农业<br>燕子窠自然条件对茶叶种植的影响</h1>
+        <p class="login-desc">读图析图、拖拽匹配、填空归纳，帮助学生理解农业发展要因地制宜。</p>
+        <div class="login-roles" aria-label="登录身份">
+          <button type="button" class="role-btn active" data-role="student">学生登录</button>
+          <button type="button" class="role-btn" data-role="teacher">教师登录</button>
+        </div>
+        <div id="studentLoginFields">
+          <label>姓名<input id="loginName" autocomplete="name" placeholder="请输入姓名"></label>
+          <label>小组<input id="loginGroup" placeholder="如：第3组"></label>
+        </div>
+        <div id="teacherLoginFields" class="hidden">
+          <label>教师口令<input id="teacherPassword" type="password" placeholder="默认：tea123"></label>
+        </div>
+        <button id="loginBtn" class="primary-btn wide" type="button">进入课堂</button>
+        <div class="access-box">
+          <strong>其他电脑/平板访问地址</strong>
+          <div id="networkLinks" class="network-links">正在读取课堂地址...</div>
+        </div>
+      </div>
+    </section>
+
+    <div id="appShell" class="hidden">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">初中地理 · 因地制宜发展农业</p>
+          <h1>燕子窠自然条件对茶叶种植的影响</h1>
+        </div>
+        <div class="top-actions">
+          <nav class="mode-tabs" aria-label="应用模式">
+            <button class="tab active" data-view="student" type="button">学生端</button>
+            <button class="tab" data-view="teacher" type="button">教师端</button>
+          </nav>
+          <button id="logoutBtn" class="logout-btn" type="button">退出</button>
+        </div>
+      </header>
+      <main>
+        <section id="studentView" class="view active">
+          <section class="workspace">
+            <aside class="panel profile-panel">
+              <h2>作答信息</h2>
+              <label>姓名<input id="studentName" autocomplete="name" placeholder="请输入姓名"></label>
+              <label>小组<input id="studentGroup" placeholder="如：第3组"></label>
+              <div class="progress-box">
+                <div class="progress-row"><span>完成进度</span><strong id="progressText">0/3</strong></div>
+                <div class="progress-track"><div id="progressBar"></div></div>
+              </div>
+              <div class="score-note"><b>总分30分</b><span>第1题12分，第2题12分，第3题6分；每题确认后显示标准答案，再进入下一题。</span></div>
+            </aside>
+            <section class="content-flow">
+              <article class="material-block">
+                <div class="material-images">
+                  <figure><img src="./assets/climate-chart.png" alt="气温和降水量统计图"><figcaption>图1 气温与降水量资料</figcaption></figure>
+                  <figure><img src="./assets/yanzike-tea-garden.png" alt="燕子窠生态茶园景观"><figcaption>图2 燕子窠生态茶园景观</figcaption></figure>
+                </div>
+                <div class="material-text">
+                  <span class="section-tag">材料</span>
+                  <h2>燕子窠生态茶园</h2>
+                  <p>燕子窠生态茶园位于福建省武夷山市九曲溪流域，地处武夷岩茶正岩茶核心产区。这里四面环山，山泉环绕，空气湿润，环境阴凉，云雾较多，形成了适宜茶树生长的小气候。九曲溪流域山地丘陵广布，土壤多为红色硅铝土质，富含矿物质，尤其铁含量较丰富，土壤偏酸性。</p>
+                  <p class="reading-tip">读图提示：茶园位于山地丘陵和坡地，周边植被较好；气温和降水资料可以帮助判断气候是否适宜茶树生长。</p>
+                </div>
+              </article>
+              <article id="taskEvidence" class="task-block" data-task="evidence">
+                <div class="task-head"><span class="task-index">1</span><div><h2>根据材料找证据</h2><p>点击你认为能说明“燕子窠适合发展茶叶种植”的自然条件。本题12分，每项2分。</p></div></div>
+                <div id="evidenceOptions" class="chip-grid"></div>
+                <div class="actions gate-actions">
+                  <button id="confirmEvidenceBtn" class="primary-btn" type="button">提交第1题，查看标准答案</button>
+                  <span id="evidenceGateTip" class="gate-tip">请先独立完成第1题，再查看标准答案和第2题。</span>
+                </div>
+                <div id="evidenceStandard" class="standard-answer hidden" aria-live="polite">
+                  <strong>第1题标准答案</strong>
+                  <p>山地丘陵、坡地分布、温暖湿润、云雾较多、酸性土壤、土壤富含矿物质。</p>
+                  <p class="answer-tip">说明：交通便利、人口众多属于社会经济条件；本题标准答案聚焦直接影响茶树生长和茶叶品质的自然条件。</p>
+                </div>
+              </article>
+              <article id="taskMatching" class="task-block hidden-gate" data-task="matching">
+                <div class="task-head"><span class="task-index">2</span><div><h2>自然条件—影响拖拽匹配</h2><p>把右侧影响拖到对应自然条件处；平板上也可以先点影响，再点条件。本题12分，每组2分。</p></div></div>
+                <div class="match-layout"><div id="conditionList" class="condition-list"></div><div><h3 class="pool-title">影响选项</h3><div id="influencePool" class="influence-pool"></div></div></div>
+                <div class="actions gate-actions">
+                  <button id="confirmMatchingBtn" class="primary-btn" type="button">提交第2题，查看标准答案</button>
+                  <span id="matchingGateTip" class="gate-tip">完成全部匹配后，提交第2题，再进入第3题。</span>
+                </div>
+                <div id="matchingStandard" class="standard-answer hidden" aria-live="polite">
+                  <strong>第2题标准答案</strong>
+                  <ol>
+                    <li>山地丘陵地形、坡地分布——有利于茶园排水，不易积水。</li>
+                    <li>温暖湿润气候——满足茶树喜温喜湿的习性。</li>
+                    <li>云雾较多——满足茶树喜光怕晒的习性。</li>
+                    <li>酸性土壤——满足茶树喜酸怕碱的习性。</li>
+                    <li>土壤富含矿物质——使得茶叶具有独特的岩韵。</li>
+                    <li>适宜的小气候——提升茶叶品质。</li>
+                  </ol>
+                </div>
+              </article>
+              <article id="taskFill" class="task-block hidden-gate" data-task="fill">
+                <div class="task-head"><span class="task-index">3</span><div><h2>填空题：归纳自然因素</h2><p>总结影响茶树生长的自然因素主要包括：本题6分，每空2分。</p></div></div>
+                <div class="fill-row">
+                  <label>因素一<input class="fill-factor" placeholder="请填写自然因素"></label>
+                  <label>因素二<input class="fill-factor" placeholder="请填写自然因素"></label>
+                  <label>因素三<input class="fill-factor" placeholder="请填写自然因素"></label>
+                </div>
+                <div class="actions"><button id="submitBtn" class="primary-btn" type="button">提交第3题并查看标准答案</button><button id="resetBtn" class="ghost-btn" type="button">重新作答</button></div>
+              </article>
+              <article id="feedbackCard" class="feedback-card hidden" aria-live="polite"></article>
+            </section>
+          </section>
+        </section>
+        <section id="teacherView" class="view">
+          <section class="teacher-toolbar"><div><p class="eyebrow dark">教师端</p><h2>全班学习诊断</h2></div><div class="toolbar-actions"><button id="refreshStats" class="ghost-btn" type="button">刷新</button><button id="exportCsv" class="primary-btn" type="button">导出CSV</button></div></section>
+          <section class="stats-grid"><div class="metric"><span>提交人数</span><strong id="submitCount">0</strong></div><div class="metric"><span>平均分 /30</span><strong id="avgTotal">0</strong></div><div class="metric"><span>匹配正确率</span><strong id="matchRate">0%</strong></div><div class="metric"><span>填空正确率</span><strong id="fillRate">0%</strong></div></section>
+          <section class="teacher-grid"><article class="panel"><h2>各题正确率</h2><div id="accuracyBars" class="bar-list"></div></article><article class="panel"><h2>共性问题</h2><ul id="commonProblems" class="problem-list"></ul></article></section>
+          <section class="panel"><h2>学生个人得分</h2><div class="table-wrap"><table><thead><tr><th>姓名</th><th>小组</th><th>总分</th><th>找证据</th><th>匹配</th><th>填空</th><th>等级</th></tr></thead><tbody id="studentRows"></tbody></table></div></section>
+        </section>
+      </main>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>
